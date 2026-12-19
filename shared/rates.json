@@ -1,0 +1,14 @@
+{
+  "_source": "Copied from the R table in admin-burden-model/index.html. If you change a number there, change it here; a test will compare them.",
+  "staff_rate_usd_per_hour": 45,
+  "workflows": {
+    "elig":  { "name": "Eligibility and benefits checks",  "basis": "usd", "manual": 2.27,  "agent": 0.40 },
+    "pa":    { "name": "Prior authorizations",             "basis": "min", "manual": 20,    "agent": 8 },
+    "stat":  { "name": "Claim status inquiries",           "basis": "min", "manual": 24,    "agent": 3 },
+    "den":   { "name": "Denied claim rework",              "basis": "usd", "manual": 43.84, "agent": 26 },
+    "sch":   { "name": "Scheduling and reminder calls",    "basis": "min", "manual": 6,     "agent": 1 },
+    "price": { "name": "Price and coverage questions",     "basis": "min", "manual": 8,     "agent": 1 },
+    "cred":  { "name": "Credentialing and directory upkeep","basis": "usd", "manual": 2500,  "agent": 1500 },
+    "ns":    { "name": "No-shows (lost visits)",           "basis": "usd", "manual": 196,   "agent": 150 }
+  }
+}

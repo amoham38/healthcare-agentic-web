@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.healthcare-agentic-web.example/auth-requirements.json",
+  "title": "AuthRequirements (get_auth_requirements result)",
+  "description": "Whether a procedure needs prior authorization, and the documentation checklist the rules engine will evaluate. Public policy, derived from the payer's rules table.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["procedure_code", "auth_required", "rule_id"],
+  "properties": {
+    "procedure_code": { "$ref": "common.json#/$defs/ProcedureCode" },
+    "auth_required": { "type": "boolean" },
+    "rule_id": { "type": "string", "pattern": "^TW-RULE-[0-9]{3}$" },
+    "policy_summary": { "type": "string", "maxLength": 300 },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "label", "answer_type", "required"],
+        "properties": {
+          "item_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,39}$", "examples": ["conservative_therapy_weeks", "red_flag_symptoms"] },
+          "label": { "type": "string", "maxLength": 160 },
+          "answer_type": { "type": "string", "enum": ["boolean", "integer", "code"] },
+          "allowed_values": { "type": "array", "items": { "type": "string" }, "description": "For answer_type code, for example the red-flag list." },
+          "required": { "type": "boolean" },
+          "chart_hint": { "type": "string", "maxLength": 160, "description": "Where a clinic agent should look in the chart. Guidance only." }
+        }
+      }
+    },
+    "turnaround": { "type": "string", "enum": ["real_time", "within_2_business_days"], "description": "Real-time decisions are possible when the rules engine can decide from the packet alone." }
+  }
+}

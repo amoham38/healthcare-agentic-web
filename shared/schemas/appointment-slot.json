@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.healthcare-agentic-web.example/appointment-slot.json",
+  "title": "AppointmentSlot (get_slots result, and the input to book_slot)",
+  "description": "Simplified FHIR Slot joined with the imaging center and its price. Lives on the patient site; the payer never sees it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["slot_id", "center_id", "center_name", "start", "procedure_code", "in_network", "allowed_amount"],
+  "properties": {
+    "slot_id": { "type": "string", "pattern": "^SLOT-[0-9]{4,8}$" },
+    "center_id": { "type": "string", "pattern": "^[a-z0-9-]{2,32}$" },
+    "center_name": { "type": "string", "maxLength": 80 },
+    "start": { "type": "string", "format": "date-time" },
+    "duration_min": { "type": "integer", "minimum": 5, "maximum": 240 },
+    "procedure_code": { "$ref": "common.json#/$defs/ProcedureCode" },
+    "in_network": { "type": "boolean", "description": "Taken from check_eligibility benefits.in_network_center_ids, not from the center." },
+    "distance_miles": { "type": "number", "minimum": 0 },
+    "allowed_amount": { "$ref": "common.json#/$defs/Money", "description": "Center's price for the procedure." },
+    "medicare_rate": { "$ref": "common.json#/$defs/Money", "description": "Optional, from CMS Rate Oracle lookup_cpt_benchmark. Absent when that site is unreachable." },
+    "patient_estimate": { "$ref": "common.json#/$defs/Money", "description": "Computed by page code from coverage.benefits and allowed_amount, never by the model." }
+  }
+}

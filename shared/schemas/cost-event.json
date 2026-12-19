@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.healthcare-agentic-web.example/cost-event.json",
+  "title": "CostEvent (record_saving input)",
+  "description": "One completed administrative task. Written by page code after a verified outcome, never by the model. workflow ids match admin-burden-model/index.html. Use minutes for workflows the model prices in minutes (pa, stat, sch, price) and dollars for those it prices per event (elig, den, cred, ns); rates come from rates.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["workflow"],
+  "properties": {
+    "workflow": { "type": "string", "enum": ["elig", "pa", "stat", "den", "sch", "price", "cred", "ns"] },
+    "manual_min": { "type": "number", "minimum": 0 },
+    "agent_min": { "type": "number", "minimum": 0 },
+    "manual_usd": { "type": "number", "minimum": 0 },
+    "agent_usd": { "type": "number", "minimum": 0 },
+    "evidence": { "type": "string", "maxLength": 80, "description": "What verified it, for example the auth number or slot_id. No patient detail." }
+  },
+  "oneOf": [
+    { "required": ["manual_min", "agent_min"] },
+    { "required": ["manual_usd", "agent_usd"] }
+  ]
+}

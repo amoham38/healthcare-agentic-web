@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.healthcare-agentic-web.example/coverage.json",
+  "title": "Coverage (check_eligibility result)",
+  "description": "Simplified FHIR Coverage plus the benefit figures the patient site needs for a cost estimate. Contains no name, date of birth or contact detail.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["member_id", "eligible", "as_of"],
+  "properties": {
+    "member_id": { "$ref": "common.json#/$defs/MemberId" },
+    "eligible": { "type": "boolean" },
+    "as_of": { "$ref": "common.json#/$defs/Date" },
+    "plan_id": { "$ref": "common.json#/$defs/PlanId" },
+    "plan_name": { "type": "string", "maxLength": 80 },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": { "start": { "$ref": "common.json#/$defs/Date" }, "end": { "$ref": "common.json#/$defs/Date" } }
+    },
+    "benefits": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Present only when eligible is true.",
+      "properties": {
+        "deductible_remaining": { "$ref": "common.json#/$defs/Money" },
+        "coinsurance_pct": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "imaging_copay": { "$ref": "common.json#/$defs/Money" },
+        "out_of_pocket_remaining": { "$ref": "common.json#/$defs/Money" },
+        "in_network_center_ids": { "type": "array", "items": { "type": "string", "pattern": "^[a-z0-9-]{2,32}$" } }
+      }
+    },
+    "ineligible_reason": { "type": "string", "enum": ["MEMBER_NOT_FOUND", "COVERAGE_TERMINATED", "NOT_YET_EFFECTIVE"] }
+  }
+}

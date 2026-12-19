@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.healthcare-agentic-web.example/common.json",
+  "title": "Shared primitives",
+  "description": "Identifiers and small types used by every contract. All values are synthetic. Loosely based on FHIR R4 and Da Vinci PAS/CRD, simplified for a demo.",
+  "$defs": {
+    "MemberId": { "type": "string", "pattern": "^TW[0-9]{9}$", "description": "Synthetic payer member ID, for example TW100200300. The only patient identifier that crosses to the payer." },
+    "PlanId": { "type": "string", "pattern": "^[A-Z0-9-]{3,16}$", "examples": ["TW-PPO-2027"] },
+    "ProcedureCode": { "type": "string", "pattern": "^([0-9]{5}|[A-Z][0-9]{4})$", "description": "CPT or HCPCS code, for example 72148 (MRI lumbar spine without contrast)." },
+    "DiagnosisCode": { "type": "string", "pattern": "^[A-TV-Z][0-9][0-9A-Z](\\.[0-9A-Z]{1,4})?$", "description": "ICD-10-CM code, for example M54.16." },
+    "AuthNumber": { "type": "string", "pattern": "^TW-[0-9]{5}$", "examples": ["TW-48213"] },
+    "Date": { "type": "string", "format": "date" },
+    "Money": { "type": "number", "minimum": 0, "multipleOf": 0.01, "description": "US dollars." },
+    "DecisionStatus": { "type": "string", "enum": ["approved", "pended", "more_info_needed"] },
+    "ReasonCode": {
+      "type": "string",
+      "enum": ["AUTH_NOT_REQUIRED", "CRITERIA_MET", "RED_FLAG_EXEMPT", "THERAPY_DURATION_NOT_MET", "DOCUMENTATION_MISSING", "NOT_ELIGIBLE", "PROCEDURE_NOT_COVERED", "MANUAL_REVIEW"],
+      "description": "Set by the payer's rules engine, never by a model."
+    },
+    "ChecklistAnswerValue": {
+      "oneOf": [
+        { "type": "boolean" },
+        { "type": "integer", "minimum": 0, "maximum": 520 },
+        { "type": "string", "maxLength": 80, "pattern": "^[A-Za-z0-9 ._-]*$" }
+      ],
+      "description": "Short, structured answers only. No free-text clinical notes, which keeps the packet small and the decision deterministic."
+    }
+  }
+}

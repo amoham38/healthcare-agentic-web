@@ -1,0 +1,13 @@
+{
+  "_note": "Local development origins. Each site needs its own host name so the runtime's key cookie does not cross sites (skill: references/linking.md, Two linked sites). Replace with the https origins before deploying, and rebuild every network.",
+  "local": {
+    "payer":  { "origin": "http://127.0.0.1:8080", "serve": "node serve_site.mjs sites/payer  --port 8080 --open-as 127.0.0.1" },
+    "clinic": { "origin": "http://localhost:8081", "serve": "node serve_site.mjs sites/clinic --port 8081 --open-as localhost" },
+    "care":   { "origin": "http://[::1]:8082",     "serve": "node serve_site.mjs sites/care   --host ::1 --port 8082" }
+  },
+  "public": {
+    "payer": null,
+    "clinic": null,
+    "care": null
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.healthcare-agentic-web.example/prior-auth-response.json",
+  "title": "PriorAuthResponse (result of submit_prior_auth, and of get_auth_status)",
+  "description": "The outcome of the payer's rules engine. Decision, reason code and auth number come from code; a model may only explain them. When the window is cancelled or the outcome is unknown, ok is false and no decision is present.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ok"],
+  "properties": {
+    "ok": { "type": "boolean" },
+    "reason": { "type": "string", "maxLength": 200, "description": "When ok is false: cancelled, refused by validation, or outcome unknown." },
+    "request_id": { "type": "string", "pattern": "^[A-Za-z0-9-]{8,40}$" },
+    "decision": { "$ref": "common.json#/$defs/DecisionStatus" },
+    "reason_code": { "$ref": "common.json#/$defs/ReasonCode" },
+    "reason_text": { "type": "string", "maxLength": 300, "description": "Fixed text per reason code from the rules table." },
+    "auth_number": { "$ref": "common.json#/$defs/AuthNumber", "description": "Present only when decision is approved." },
+    "valid_from": { "$ref": "common.json#/$defs/Date" },
+    "valid_to": { "$ref": "common.json#/$defs/Date" },
+    "missing_items": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]{2,39}$" }, "description": "Checklist item_ids still needed when decision is more_info_needed." },
+    "status": { "type": "string", "enum": ["approved", "pended", "more_info_needed", "expired", "not_found"], "description": "get_auth_status only." }
+  },
+  "allOf": [
+    { "if": { "properties": { "decision": { "const": "approved" } }, "required": ["decision"] }, "then": { "required": ["auth_number", "valid_from", "valid_to", "reason_code"] } },
+    { "if": { "properties": { "decision": { "const": "more_info_needed" } }, "required": ["decision"] }, "then": { "required": ["missing_items", "reason_code"] } },
+    { "if": { "properties": { "ok": { "const": true } }, "required": ["ok"] }, "then": { "anyOf": [{ "required": ["decision"] }, { "required": ["status"] }] } }
+  ]
+}

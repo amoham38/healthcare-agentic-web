@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.healthcare-agentic-web.example/service-request.json",
+  "title": "ServiceRequest (get_order result, and the input to get_auth_requirements)",
+  "description": "Simplified FHIR ServiceRequest: what the clinician ordered. The clinic site returns it with patient identifiers; only the code fields cross to the payer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["order_id", "procedure_code", "procedure_display", "diagnosis_codes", "ordered_on", "ordering_provider_npi"],
+  "properties": {
+    "order_id": { "type": "string", "pattern": "^ORD-[0-9]{4,8}$", "description": "Clinic-internal. Never sent to the payer." },
+    "patient_ref": { "type": "string", "pattern": "^PT-[0-9]{4,8}$", "description": "Clinic-internal. Never sent to the payer." },
+    "procedure_code": { "$ref": "common.json#/$defs/ProcedureCode" },
+    "procedure_display": { "type": "string", "maxLength": 120 },
+    "diagnosis_codes": { "type": "array", "minItems": 1, "maxItems": 4, "items": { "$ref": "common.json#/$defs/DiagnosisCode" } },
+    "ordered_on": { "$ref": "common.json#/$defs/Date" },
+    "ordering_provider_npi": { "type": "string", "pattern": "^[0-9]{10}$", "description": "Synthetic. Individual NPI; the clinic's organization NPI is the one optionally verified through CMS Rate Oracle." },
+    "priority": { "type": "string", "enum": ["routine", "urgent"], "default": "routine" }
+  }
+}
