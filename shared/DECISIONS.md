@@ -87,3 +87,42 @@ Status key: **open** means nobody has decided.
 | Git host | GitHub, `amoham38/healthcare-agentic-web` (private for now). GitLab, `am252296/healthcare-agentic-web`, holds an older copy. |
 | `callerOrigins` | Exact clinic and care origins on every payer function. Never `"*"`. |
 | Irreversible functions | `submit_prior_auth` and `book_slot`. Both need a person to confirm. |
+
+## 7. Architecture (decided 2026-12-19)
+
+Hybrid: each organization has a spec-conforming static site and its own hosted agent. Hosted agents message each other directly and act on events. See `ARCHITECTURE.md`. This replaces the browser-only design in `README.md` section 3 as the target. Reason: you asked for agents that act on their own and are independent of each other, which browser-only agents cannot do.
+
+## 8. Where a person confirms (decided 2026-12-19)
+
+Agents act autonomously until an irreversible step. They then queue a pending action and stop. A person confirms it on the organization's own static site. Keeps the rule that irreversible actions need a person.
+
+## 9. Which side confirms a submission? (open)
+
+**Facts.** The handoff says irreversible actions are confirmed in the **receiving** site's window. With hosted agents the payer receives `auth.submit` with nobody present. The payer's decision is made by its rules engine.
+
+**Options.**
+
+| Option | Result |
+| --- | --- |
+| A. The sender's person confirms (clinic staff), then the payer's code decides automatically | Fits an autonomous flow. Moves the confirmation from the handoff's rule. |
+| B. A person at the payer also confirms every submission | Matches the handoff, but the payer has no person in this demo, so it blocks the flow. |
+
+**Recommendation.** A.
+
+## 10. Hosting and key custody (open)
+
+**Facts.** The hosted agents need a server host, a server-side model key and a spending cap. You need to create the accounts. A leaked or abused key costs money.
+
+**Options.**
+
+| Option | Result |
+| --- | --- |
+| A. Cloudflare Workers, three Workers, one per organization | Static sites can be on Cloudflare Pages in the same account. I have not checked the free-plan limits. |
+| B. Another host, such as Netlify functions or a small VM | Possible. More setup. |
+
+**Recommendation.** A, after a spike confirms the limits (see `ARCHITECTURE.md`, "What I propose to build first").
+
+## Effect of decision 7 on earlier decisions
+
+- Decision 4 (`get_auth_status` state) is probably settled: the payer agent keeps real state on the server, so no workaround is needed.
+- Decision 6 (no-key demo mode) matters more: visitors who trigger a run spend the server's key.
