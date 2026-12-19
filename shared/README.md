@@ -24,6 +24,8 @@ Each site is its own web address (origin). The names are placeholders.
 
 ## 3. How the platform works (this is what the rest depends on)
 
+> **Target design changed.** This section describes the browser-run flow, which stays as the conformance surface. The main demo now uses hosted agents that act on their own. See `ARCHITECTURE.md`.
+
 The platform is the Open Agentic Web spec and the skill in `agentic-web/skills/agentify-website`. These facts come from `references/linking.md` in that skill.
 
 1. **Everything runs in the visitor's browser.** There is no server of ours. A site publishes static files: a page, a network file (the agents and their instructions), and a manifest. The visitor's browser runs the agents using the visitor's own language-model key.

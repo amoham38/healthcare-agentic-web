@@ -126,3 +126,29 @@ Agents act autonomously until an irreversible step. They then queue a pending ac
 
 - Decision 4 (`get_auth_status` state) is probably settled: the payer agent keeps real state on the server, so no workaround is needed.
 - Decision 6 (no-key demo mode) matters more: visitors who trigger a run spend the server's key.
+
+## 11. Who counts as "a person" in the public demo? (open)
+
+**Facts.** A public demo has no real clinic staff or patient, but irreversible steps need a person to confirm. See `ARCHITECTURE.md` section 8.4.
+
+**Options.**
+
+| Option | Result |
+| --- | --- |
+| A. A "Sign in as demo staff" button gives a session with no password, rate-limited | Judges can try it. Anyone can confirm. Acceptable because the data is synthetic. |
+| B. A passcode given on the Devpost page | Slightly harder for the public. More friction for judges. |
+
+**Recommendation.** A.
+
+## 12. Does the clinic site show a combined savings meter? (open)
+
+**Facts.** Each agent keeps its own cost totals. The clinic site could fetch the other two and show the sum.
+
+**Options.**
+
+| Option | Result |
+| --- | --- |
+| A. Show the sum, with a fallback to its own total if a fetch fails | One headline number for the video. Needs public read access to each agent's totals. |
+| B. Each site shows only its own | Simpler. The video has to add them up. |
+
+**Recommendation.** A.
